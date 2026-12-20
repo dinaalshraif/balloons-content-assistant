@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balloons Content Assistant</title>
+<meta name="description" content="Internal tool used by Balloons & Beyond (Jeddah) to edit and publish its own videos to its TikTok account after manual approval.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">🎈 Balloons Content Assistant</a>
+  <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+  <section class="card">
+    <h1>Balloons Content Assistant</h1>
+    <p>An internal content tool for <strong>Balloons &amp; Beyond</strong>, a balloon decoration and party styling business in Jeddah, Saudi Arabia.</p>
+    <p>The tool helps our team edit our own event videos and publish them to <strong>our own TikTok account only</strong>. Nothing is posted until a member of our team reviews and approves it.</p>
+    <h2>How it works</h2>
+    <ol>
+      <li>We upload videos we filmed at our own events.</li>
+      <li>The tool prepares the video (trimming, captions, hashtags).</li>
+      <li>Our team reviews the result and approves it.</li>
+      <li>After approval, the video is published to our TikTok account through TikTok's official API.</li>
+    </ol>
+    <p><button id="connect" class="btn" type="button">Connect TikTok</button></p>
+    <p id="connect-note" class="note">Sign-in uses TikTok's official Login Kit. We never see or store your TikTok password.</p>
+  </section>
+
+  <section class="card" dir="rtl" lang="ar">
+    <h1>مساعد محتوى بالونز</h1>
+    <p>أداة داخلية لمتجر <strong>Balloons &amp; Beyond</strong> لتنسيق الحفلات والبالونات في جدة، المملكة العربية السعودية.</p>
+    <p>تساعد الأداة فريقنا على مونتاج فيديوهات مناسباتنا ونشرها على <strong>حسابنا الخاص في تيك توك فقط</strong>. لا يُنشر أي فيديو قبل مراجعته والموافقة عليه من فريقنا.</p>
+    <h2>طريقة العمل</h2>
+    <ol>
+      <li>نرفع فيديوهات صوّرناها في مناسباتنا.</li>
+      <li>تجهّز الأداة الفيديو (قص، نصوص، هاشتاقات).</li>
+      <li>يراجع فريقنا النتيجة ويوافق عليها.</li>
+      <li>بعد الموافقة يُنشر الفيديو على حسابنا عبر واجهة تيك توك الرسمية.</li>
+    </ol>
+    <p class="note">تسجيل الدخول يتم عبر Login Kit الرسمي من تيك توك، ولا نرى كلمة المرور ولا نخزنها.</p>
+  </section>
+</main>
+<footer>
+  © <span id="y"></span> Balloons &amp; Beyond — Jeddah, Saudi Arabia ·
+  <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>
+</footer>
+<script src="config.js"></script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('connect').addEventListener('click', function () {
+  var cfg = window.TIKTOK_CONFIG || {};
+  var note = document.getElementById('connect-note');
+  if (!cfg.clientKey) {
+    note.textContent = 'TikTok connection is not configured yet (client key missing).';
+    return;
+  }
+  var redirect = new URL('callback.html', location.href.split('?')[0].split('#')[0].replace(/index\.html$/, '')).href;
+  var state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  sessionStorage.setItem('tt_state', state);
+  var url = 'https://www.tiktok.com/v2/auth/authorize/'
+    + '?client_key=' + encodeURIComponent(cfg.clientKey)
+    + '&scope=' + encodeURIComponent(cfg.scopes)
+    + '&response_type=code'
+    + '&redirect_uri=' + encodeURIComponent(redirect)
+    + '&state=' + encodeURIComponent(state);
+  location.href = url;
+});
+</script>
+</body>
+</html>

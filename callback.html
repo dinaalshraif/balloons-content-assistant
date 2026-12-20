@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok connection — Balloons Content Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">🎈 Balloons Content Assistant</a>
+  <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+  <section class="card">
+    <h1 id="title">TikTok connection</h1>
+    <p id="msg" class="muted">Processing…</p>
+    <p id="msg-ar" class="muted" dir="rtl" lang="ar"></p>
+    <div id="code-box" hidden>
+      <p class="note">Authorization code (single use, expires in a few minutes; exchange it on the server with the client secret):</p>
+      <p><code id="code"></code></p>
+    </div>
+    <p><a class="btn" href="./">Back to home</a></p>
+  </section>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code'), err = p.get('error'), state = p.get('state');
+  var saved = sessionStorage.getItem('tt_state');
+  var msg = document.getElementById('msg'), ar = document.getElementById('msg-ar');
+  if (err) {
+    msg.textContent = 'TikTok returned an error: ' + err + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
+    ar.textContent = 'لم يكتمل الربط مع تيك توك.';
+  } else if (code) {
+    if (saved && state !== saved) {
+      msg.textContent = 'Security check failed (state mismatch). Please try again.';
+      ar.textContent = 'فشل التحقق الأمني، حاول مرة أخرى.';
+      return;
+    }
+    sessionStorage.removeItem('tt_state');
+    msg.textContent = 'TikTok account authorized successfully.';
+    ar.textContent = 'تم ربط حساب تيك توك بنجاح.';
+    document.getElementById('code').textContent = code;
+    document.getElementById('code-box').hidden = false;
+    history.replaceState(null, '', location.pathname);
+  } else {
+    msg.textContent = 'This is the TikTok Login Kit redirect page for Balloons Content Assistant.';
+    ar.textContent = 'هذه صفحة إعادة التوجيه الخاصة بتسجيل الدخول عبر تيك توك.';
+  }
+})();
+</script>
+</body>
+</html>
